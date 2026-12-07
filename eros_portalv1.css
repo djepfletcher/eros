@@ -243,7 +243,7 @@ input[type="radio"] {
   margin: 0 auto;
   padding: 28px 0 48px;
 }
-
+<!---
 #djep-header {
   display: flex;
   align-items: center;
@@ -267,6 +267,41 @@ input[type="radio"] {
   box-shadow: 0 24px 46px rgba(14, 20, 33, 0.2);
   text-align: center;
 }
+    --->
+#djep-header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 116px;
+  margin-bottom: 0;
+  padding: 22px 32px 42px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 32px;
+  box-shadow: 0 24px 46px rgba(14, 20, 33, 0.2);
+  text-align: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#djep-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.7; /* ← adjust see-through amount here: 1 = solid, 0 = invisible */
+  background:
+    radial-gradient(circle at top left, rgb(from var(--djep-brand) r g b / 0.16), transparent 28%),
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--djep-brand) 35%, var(--djep-banner-dark)) 0%,
+      color-mix(in srgb, var(--djep-brand) 15%, var(--djep-banner-dark)) 22%,
+      var(--djep-banner-dark) 50%,
+      color-mix(in srgb, var(--djep-brand) 15%, var(--djep-banner-dark)) 78%,
+      color-mix(in srgb, var(--djep-brand) 35%, var(--djep-banner-dark)) 100%);
+}
+    
 
 #djep-header br {
   display: none;
